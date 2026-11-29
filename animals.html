@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nos animaux - PetConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <div class="logo">
+            PetConnect
+        </div>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="animals.html">Animaux</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="favorites.html">Favoris</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- Titre de la page -->
+        <section class="catalogue-header">
+
+            <h1>Nos animaux à adopter</h1>
+
+            <p>
+                Découvrez nos adorables pensionnaires
+                et trouvez votre futur compagnon.
+            </p>
+
+        </section>
+
+
+        <!-- Zone des filtres -->
+        <section class="catalogue-container">
+
+            <div class="filters">
+
+                <h2>Rechercher un animal</h2>
+
+                <!-- Recherche -->
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Rechercher par nom..."
+                >
+
+
+                <!-- Filtre espèce -->
+                <select id="species">
+                    <option value="">Toutes les espèces</option>
+                    <option value="Chien">Chien</option>
+                    <option value="Chat">Chat</option>
+                    <option value="Lapin">Lapin</option>
+                </select>
+
+
+                <!-- Filtre âge -->
+                <select id="age">
+                    <option value="">Tous les âges</option>
+                    <option value="Jeune">Jeune (0 à 2 ans)</option>
+                    <option value="Adulte">Adulte (3 à 6 ans)</option>
+                    <option value="Senior">Senior (7 ans et plus)</option>
+                </select>
+
+
+                <!-- Filtre taille -->
+                <select id="size">
+                    <option value="">Toutes les tailles</option>
+                    <option value="Petite">Petite</option>
+                    <option value="Moyenne">Moyenne</option>
+                    <option value="Grande">Grande</option>
+                </select>
+
+
+                <!-- Filtre disponibilité -->
+                <select id="availability">
+                    <option value="">Tous les statuts</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Adopté">Adopté</option>
+                </select>
+
+
+                <!-- Tri -->
+                <select id="sort">
+                    <option value="">Trier par âge</option>
+                    <option value="asc">Du plus jeune au plus âgé</option>
+                    <option value="desc">Du plus âgé au plus jeune</option>
+                </select>
+
+
+                <button id="reset-filters" class="btn-primary">
+                    Réinitialiser les filtres
+                </button>
+
+            </div>
+
+
+            <!-- Résultat du catalogue -->
+            <div class="catalogue-results">
+
+                <h2>Nos pensionnaires</h2>
+
+                <p id="results-count"></p>
+
+                <div id="animals-container" class="animal-grid">
+
+                </div>
+
+                <p id="no-results" hidden>
+                    Aucun animal ne correspond à votre recherche.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 PetConnect - Tous droits réservés.</p>
+
+        <p>Ensemble pour une adoption responsable.</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="js/animals.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/catalogue.js"></script>
+
+</body>
+
+</html>

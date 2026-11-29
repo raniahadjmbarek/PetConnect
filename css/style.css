@@ -1,0 +1,575 @@
+
+/* Réinitialisation */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F8F3EA;
+    color: #493A32;
+}
+
+/* Header */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: white;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #D98C50;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493A32;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #D98C50;
+}
+
+/* Bannière */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background-color: #EDE1D0;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Bouton */
+
+.btn-primary {
+    display: inline-block;
+    background-color: #D98C50;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn-primary:hover {
+    background-color: #B9703A;
+}
+
+/* Sections */
+
+.featured,
+.steps {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.featured h2,
+.steps h2 {
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+/* Étapes */
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #493A32;
+    color: white;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Cartes des animaux */
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.animal-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.animal-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.animal-card h3 {
+    margin: 12px 0;
+}
+
+.animal-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #D98C50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .animal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   PAGE CATALOGUE
+================================= */
+
+.catalogue-header {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #EDE1D0;
+}
+
+.catalogue-header h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.catalogue-header p {
+    font-size: 17px;
+}
+
+
+/* Conteneur principal */
+
+.catalogue-container {
+    padding: 50px 8%;
+}
+
+
+/* Zone des filtres */
+
+.filters {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.filters h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 10px;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: white;
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: 2px solid #D98C50;
+}
+
+
+/* Bouton de réinitialisation */
+
+#reset-filters {
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* Résultats */
+
+.catalogue-results h2 {
+    margin-bottom: 15px;
+}
+
+#results-count {
+    margin-bottom: 25px;
+    color: #777;
+}
+
+
+/* Grille des animaux */
+
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* Cartes */
+
+.animal-card {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+
+    transition: transform 0.3s;
+}
+
+.animal-card:hover {
+    transform: translateY(-5px);
+}
+
+.animal-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.animal-card h3 {
+    margin: 12px 0;
+}
+
+.animal-card p {
+    margin: 7px 0;
+    color: #666;
+}
+
+
+/* Statuts */
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.status.available {
+    background-color: #DFF2E3;
+    color: #287A43;
+}
+
+.status.adopted {
+    background-color: #F5DDDD;
+    color: #A33B3B;
+}
+
+
+/* Boutons des cartes */
+
+.animal-card button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background-color: #D98C50;
+    color: white;
+    margin-top: 10px;
+}
+
+.animal-card button:hover {
+    background-color: #B9703A;
+}
+
+.animal-card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #D98C50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.animal-card a:hover {
+    text-decoration: underline;
+}
+
+
+/* Aucun résultat */
+
+#no-results {
+    text-align: center;
+    padding: 30px;
+    color: #A33B3B;
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .animal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalogue-header h1 {
+        font-size: 27px;
+    }
+
+}
+
+/* =================================
+   PAGE DETAILS ANIMAL
+================================= */
+
+.back-link {
+    padding: 25px 8%;
+}
+
+.back-link a {
+    color: #D98C50;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* Conteneur de la fiche */
+
+.details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+
+    padding: 30px 8% 60px;
+    align-items: start;
+}
+
+
+/* Galerie */
+
+.animal-gallery {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.main-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.gallery-thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.gallery-thumbnails img {
+    width: 80px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.gallery-thumbnails img.active {
+    border-color: #D98C50;
+}
+
+
+/* Informations */
+
+.animal-information {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.animal-information h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.animal-information p {
+    margin: 14px 0;
+    line-height: 1.6;
+}
+
+.animal-information h3 {
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+
+/* Boutons */
+
+.details-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.details-buttons button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.favorite-detail {
+    background-color: #F4E5D9;
+    color: #A45C2E;
+    padding: 14px 20px;
+    border-radius: 8px;
+}
+
+.adoption-button {
+    display: inline-block;
+    background-color: #D98C50;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.adoption-button:hover {
+    background-color: #B9703A;
+}
+
+.adoption-button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+
+/* Procédure */
+
+.adoption-info {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.adoption-info h2 {
+    margin-bottom: 30px;
+}
+
+.adoption-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.adoption-steps div {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.adoption-steps p {
+    margin-top: 10px;
+    color: #666;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .details-container {
+        grid-template-columns: 1fr;
+    }
+
+    .main-image {
+        height: 300px;
+    }
+
+    .animal-information h1 {
+        font-size: 28px;
+    }
+
+    .adoption-steps {
+        grid-template-columns: 1fr;
+    }
+
+}
