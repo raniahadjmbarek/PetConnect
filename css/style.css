@@ -1022,3 +1022,263 @@ footer {
     }
 
 }
+
+/* =====================================
+   PAGE CONTACT - PETCONNECT
+===================================== */
+
+/* Présentation */
+.contact-header {
+    text-align: center;
+    padding: 55px 20px;
+    background-color: #f5f1e8;
+}
+
+.contact-header h2 {
+    color: #40594b;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-header p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* Informations de contact */
+.contact-information {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+    text-align: center;
+}
+
+.contact-information h2,
+.faq-section h2 {
+    color: #40594b;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.contact-card {
+    background-color: white;
+    padding: 25px 18px;
+    border-radius: 13px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.contact-icon {
+    font-size: 35px;
+}
+
+.contact-card h3 {
+    color: #40594b;
+    margin: 15px 0 10px;
+}
+
+.contact-card p {
+    color: #666;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* Formulaire de contact */
+.contact-form-section {
+    width: 90%;
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.contact-form-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.contact-form-intro h2 {
+    color: #40594b;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.contact-form-intro p {
+    color: #666;
+    line-height: 1.7;
+}
+
+.contact-form-section .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.contact-form-section .form-group label {
+    color: #444;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.contact-form-section .form-group input,
+.contact-form-section .form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background-color: #fcfcfc;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.contact-form-section .form-group input:focus,
+.contact-form-section .form-group textarea:focus {
+    border-color: #78947e;
+    box-shadow: 0 0 5px rgba(120, 148, 126, 0.3);
+}
+
+.contact-form-section .form-group textarea {
+    resize: vertical;
+}
+
+.contact-form-section .form-note {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* Confirmation */
+.contact-success {
+    text-align: center;
+    background-color: #f0f7f0;
+    border: 1px solid #d5e8d5;
+    border-radius: 12px;
+    padding: 30px 20px;
+}
+
+.contact-success h3 {
+    color: #40594b;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.contact-success p {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+
+/* FAQ */
+.faq-section {
+    width: 90%;
+    max-width: 850px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.faq-intro {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.faq-list {
+    text-align: left;
+}
+
+.faq-item {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 18px 20px;
+    border: none;
+    background-color: #f8f8f5;
+    color: #40594b;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+.faq-question:hover {
+    background-color: #edf2ed;
+}
+
+.faq-question span {
+    font-size: 22px;
+}
+
+.faq-answer {
+    padding: 18px 20px;
+    color: #666;
+    line-height: 1.7;
+}
+
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+
+    .contact-header h2 {
+        font-size: 26px;
+    }
+
+    .contact-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-section {
+        padding: 22px;
+    }
+
+    .contact-form-intro h2 {
+        font-size: 22px;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .contact-header {
+        padding: 35px 15px;
+    }
+
+    .contact-header h2 {
+        font-size: 23px;
+    }
+
+    .contact-form-section {
+        padding: 18px;
+    }
+
+    .faq-question {
+        font-size: 14px;
+        padding: 15px;
+    }
+
+}
