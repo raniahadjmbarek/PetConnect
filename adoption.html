@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adoption - PetConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- En-tête -->
+    <header>
+        <div class="logo">
+            <h1>PetConnect 🐾</h1>
+        </div>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="animals.html">Animaux</a>
+            <a href="adoption.html" class="active">Adoption</a>
+            <a href="favorites.html">Favoris</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Présentation -->
+    <main>
+
+        <section class="form-header">
+            <h2>Donnez une nouvelle chance à un animal ❤️</h2>
+
+            <p>
+                Remplissez ce formulaire pour commencer votre
+                démarche d'adoption.
+            </p>
+        </section>
+
+        <!-- Formulaire -->
+        <section class="adoption-form-container">
+
+            <form id="adoption-form">
+
+                <!-- Informations personnelles -->
+                <div class="form-section">
+
+                    <h3>1. Informations personnelles</h3>
+
+                    <div class="form-group">
+                        <label for="fullname">Nom et prénom *</label>
+                        <input type="text" id="fullname"
+                               placeholder="Votre nom complet" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail *</label>
+                        <input type="email" id="email"
+                               placeholder="exemple@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Numéro de téléphone *</label>
+                        <input type="tel" id="phone"
+                               placeholder="Exemple : 22123456"
+                               pattern="[0-9]{8}"
+                               maxlength="8" required>
+                    </div>
+
+                </div>
+
+                <!-- Informations sur le logement -->
+                <div class="form-section">
+
+                    <h3>2. Votre logement</h3>
+
+                    <div class="form-group">
+                        <label for="housing">Type de logement *</label>
+
+                        <select id="housing" required>
+                            <option value="">Choisir votre logement</option>
+                            <option value="Appartement">Appartement</option>
+                            <option value="Maison">Maison</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="garden">Disposez-vous d'un jardin ? *</label>
+
+                        <select id="garden" required>
+                            <option value="">Choisir une réponse</option>
+                            <option value="Oui">Oui</option>
+                            <option value="Non">Non</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="other-animals">
+                            Avez-vous déjà d'autres animaux ? *
+                        </label>
+
+                        <select id="other-animals" required>
+                            <option value="">Choisir une réponse</option>
+                            <option value="Oui">Oui</option>
+                            <option value="Non">Non</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Expérience -->
+                <div class="form-section">
+
+                    <h3>3. Votre expérience</h3>
+
+                    <div class="form-group">
+                        <label for="experience">
+                            Avez-vous déjà eu un animal ? *
+                        </label>
+
+                        <select id="experience" required>
+                            <option value="">Choisir une réponse</option>
+                            <option value="Oui">Oui</option>
+                            <option value="Non">Non</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivation">
+                            Pourquoi souhaitez-vous adopter cet animal ? *
+                        </label>
+
+                        <textarea id="motivation" rows="5"
+                                  placeholder="Expliquez vos motivations..."
+                                  required></textarea>
+                    </div>
+
+                </div>
+
+                <!-- Choix de l'animal -->
+                <div class="form-section">
+
+                    <h3>4. Choix de l'animal</h3>
+
+                    <div class="form-group">
+                        <label for="animal-choice">
+                            Quel animal souhaitez-vous adopter ? *
+                        </label>
+
+                        <select id="animal-choice" required>
+                            <option value="">Choisir un animal</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Engagement -->
+                <div class="form-section">
+
+                    <h3>5. Engagement</h3>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="commitment" required>
+                            Je m'engage à prendre soin de l'animal,
+                            à respecter ses besoins et à lui offrir
+                            un environnement adapté. *
+                        </label>
+                    </div>
+
+                </div>
+
+                <p class="form-note">* Champs obligatoires</p>
+
+                <button type="submit" class="btn-primary">
+                    Vérifier ma demande
+                </button>
+
+            </form>
+
+            <!-- Résumé de la demande -->
+            <div id="summary" class="summary" hidden>
+
+                <h3>Vérification de votre demande</h3>
+
+                <p>Veuillez vérifier les informations avant confirmation.</p>
+
+                <div id="summary-content"></div>
+
+                <button type="button" id="confirm-button"
+                        class="btn-primary">
+                    Confirmer ma demande
+                </button>
+
+                <button type="button" id="edit-button">
+                    Modifier mes informations
+                </button>
+
+            </div>
+
+            <!-- Confirmation -->
+            <div id="confirmation" class="confirmation" hidden>
+                <h3>Demande enregistrée ! 🎉</h3>
+
+                <p id="confirmation-message"></p>
+
+                <a href="animals.html" class="btn-primary">
+                    Découvrir les animaux
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>&copy; 2026 PetConnect - Tous droits réservés.</p>
+        <p>Chaque animal mérite une famille aimante ❤️</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/animals.js"></script>
+    <script src="js/adoption.js"></script>
+
+</body>
+</html>

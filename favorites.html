@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes Favoris - PetConnect</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- En-tête -->
+    <header>
+
+        <div class="logo">
+            <h1>PetConnect 🐾</h1>
+        </div>
+
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="animals.html">Animaux</a>
+            <a href="adoption.html">Adoption</a>
+            <a href="favorites.html" class="active">Favoris</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Présentation -->
+        <section class="favorites-header">
+
+            <h2>Mes animaux favoris ❤️</h2>
+
+            <p>
+                Retrouvez ici tous les animaux qui ont attiré votre attention.
+                Peut-être trouverez-vous votre futur compagnon !
+            </p>
+
+        </section>
+
+        <!-- Liste des favoris -->
+        <section class="favorites-section">
+
+            <div class="favorites-title">
+
+                <h3>Ma sélection</h3>
+
+                <span id="favorites-count">0 animal(s)</span>
+
+            </div>
+
+            <!-- Animaux favoris -->
+            <div id="favorites-container" class="animal-grid">
+
+            </div>
+
+            <!-- Message si aucun favori -->
+            <div id="empty-favorites" class="empty-favorites" hidden>
+
+                <div class="empty-icon">♡</div>
+
+                <h3>Votre liste est encore vide !</h3>
+
+                <p>
+                    Vous n'avez pas encore ajouté d'animaux à vos favoris.
+                    Découvrez nos adorables compagnons.
+                </p>
+
+                <a href="animals.html" class="btn-primary">
+                    Découvrir les animaux
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+
+        <p>&copy; 2026 PetConnect - Tous droits réservés.</p>
+
+        <p>Chaque animal mérite une famille aimante ❤️</p>
+
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/animals.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/favorites.js"></script>
+
+</body>
+
+</html>
