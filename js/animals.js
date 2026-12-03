@@ -168,3 +168,39 @@ const animals = [
         besoins: "Jeux et repos"
     }
 ];
+
+
+// Récupérer les animaux ajoutés par l'utilisateur
+let animauxPersonnalises = [];
+
+try {
+
+    animauxPersonnalises = JSON.parse(
+        localStorage.getItem("animauxPersonnalises") || "[]"
+    );
+
+    if (!Array.isArray(animauxPersonnalises)) {
+        animauxPersonnalises = [];
+    }
+
+} catch (error) {
+
+    animauxPersonnalises = [];
+
+}
+
+
+// Ajouter les animaux personnalisés au catalogue
+animauxPersonnalises.forEach(function(animal) {
+
+    const existeDeja = animals.some(
+        a => String(a.id) === String(animal.id)
+    );
+
+    if (!existeDeja) {
+        animals.push(animal);
+    }
+
+});
+
+

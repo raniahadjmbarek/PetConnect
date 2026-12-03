@@ -1,43 +1,37 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>PetConnect - Adoption des animaux</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="home">
 
     <!-- En-tête -->
     <header>
-
         <div class="logo">
-            PetConnect
+            <span class="logo-icon">🐾</span> PetConnect
         </div>
 
         <nav>
-            <a href="index.html">Accueil</a>
+            <a href="index.html" class="active">Accueil</a>
             <a href="animals.html">Animaux</a>
             <a href="adoption.html">Adoption</a>
             <a href="favorites.html">Favoris</a>
             <a href="contact.html">Contact</a>
         </nav>
-
     </header>
 
-
-    <!-- Contenu principal -->
     <main>
 
         <!-- Bannière -->
         <section class="hero">
+            <span class="hero-badge">🐶 Adoption responsable 🐱</span>
 
-            <h1>Un compagnon, une nouvelle histoire</h1>
+            <h1>Un compagnon, <span>une nouvelle histoire</span></h1>
 
             <p>
                 Offrez une nouvelle chance à un animal.
@@ -45,60 +39,53 @@
                 votre futur compagnon.
             </p>
 
-            <a href="animals.html" class="btn-primary">
-                Rencontrer les animaux
-            </a>
-
+            <div class="hero-actions">
+                <a href="animals.html" class="btn-primary">Rencontrer les animaux</a>
+                <a href="#how-it-works" class="btn-secondary">Comment adopter ?</a>
+            </div>
         </section>
-
 
         <!-- Animaux vedettes -->
         <section class="featured">
-
             <h2>Nos pensionnaires à la une</h2>
+            <p class="section-subtitle">Ils attendent une famille aimante.</p>
 
-            <div id="featured-animals" class="animal-grid">
-
-            </div>
-
+            <div id="featured-animals" class="animal-grid"></div>
         </section>
 
-
         <!-- Étapes d'adoption -->
-        <section class="steps">
-
+        <section class="steps" id="how-it-works">
             <h2>Comment adopter ?</h2>
+            <p class="section-subtitle">Trois étapes simples pour accueillir votre compagnon.</p>
 
             <div class="steps-container">
-
                 <div class="step">
-                    <h3>01. Choisir</h3>
+                    <span class="step-number">1</span>
+                    <h3>Choisir</h3>
                     <p>Découvrez les animaux disponibles.</p>
                 </div>
 
                 <div class="step">
-                    <h3>02. Demander</h3>
+                    <span class="step-number">2</span>
+                    <h3>Demander</h3>
                     <p>Remplissez le formulaire d'adoption.</p>
                 </div>
 
                 <div class="step">
-                    <h3>03. Accueillir</h3>
+                    <span class="step-number">3</span>
+                    <h3>Accueillir</h3>
                     <p>Préparez votre maison pour votre compagnon.</p>
                 </div>
-
             </div>
-
         </section>
 
     </main>
 
-
     <!-- Pied de page -->
     <footer>
         <p>© 2026 PetConnect - Tous droits réservés.</p>
-        <p>Ensemble pour une adoption responsable.</p>
+        <p>Ensemble pour une adoption responsable. 🧡</p>
     </footer>
-
 
     <script src="js/animals.js"></script>
     <script src="js/common.js"></script>

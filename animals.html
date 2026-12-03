@@ -44,6 +44,122 @@
             </p>
 
         </section>
+        
+<!-- Ajouter un animal -->
+<section class="add-animal-section">
+
+    <button type="button" id="show-add-form" class="btn-add-animal">
+        + Ajouter un animal
+    </button>
+
+    <!-- Formulaire d'ajout -->
+    <div id="add-animal-form-container" hidden>
+
+        <h2>Ajouter un nouvel animal 🐾</h2>
+
+        <form id="add-animal-form">
+
+            <div class="add-form-group">
+                <label for="animal-photo">Photo de l'animal *</label>
+
+                <input type="file"
+                       id="animal-photo"
+                       accept="image/*"
+                       required>
+
+                <img id="photo-preview"
+                     alt="Aperçu de la photo"
+                     hidden>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-name">Nom de l'animal *</label>
+                <input type="text" id="animal-name"
+                       placeholder="Exemple : Max" required>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-species">Espèce *</label>
+
+                <select id="animal-species" required>
+                    <option value="">Choisir une espèce</option>
+                    <option value="Chien">Chien</option>
+                    <option value="Chat">Chat</option>
+                    <option value="Lapin">Lapin</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-age">Âge (en années) *</label>
+                <input type="number" id="animal-age"
+                       min="0" max="30" required>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-size">Taille *</label>
+
+                <select id="animal-size" required>
+                    <option value="">Choisir une taille</option>
+                    <option value="Petite">Petite</option>
+                    <option value="Moyenne">Moyenne</option>
+                    <option value="Grande">Grande</option>
+                </select>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-location">Localisation *</label>
+                <input type="text" id="animal-location"
+                       placeholder="Exemple : Sousse" required>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-sex">Sexe *</label>
+
+                <select id="animal-sex" required>
+                    <option value="">Choisir le sexe</option>
+                    <option value="Mâle">Mâle</option>
+                    <option value="Femelle">Femelle</option>
+                </select>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-status">Statut *</label>
+
+                <select id="animal-status" required>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Adopté">Adopté</option>
+                </select>
+            </div>
+
+            <div class="add-form-group">
+                <label for="animal-description">
+                    Description de l'animal
+                </label>
+
+                <textarea id="animal-description"
+                          rows="4"
+                          placeholder="Présentez cet animal..."></textarea>
+            </div>
+
+            <div class="add-form-buttons">
+
+                <button type="submit" class="btn-primary">
+                    Enregistrer l'animal
+                </button>
+
+                <button type="button" id="cancel-add-animal"
+                        class="btn-cancel">
+                    Annuler
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
 
 
         <!-- Zone des filtres -->
@@ -146,6 +262,7 @@
     <!-- JavaScript -->
     <script src="js/animals.js"></script>
     <script src="js/common.js"></script>
+    <script src="js/add-animal.js"></script>
     <script src="js/catalogue.js"></script>
 
 </body>

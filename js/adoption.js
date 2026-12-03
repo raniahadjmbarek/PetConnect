@@ -1,7 +1,6 @@
 
 // Récupération des éléments HTML
 const form = document.getElementById("adoption-form");
-
 const animalSelect = document.getElementById("animal-choice");
 
 const summary = document.getElementById("summary");
@@ -12,48 +11,115 @@ const editButton = document.getElementById("edit-button");
 
 const confirmation = document.getElementById("confirmation");
 const confirmationMessage = document.getElementById("confirmation-message");
+const requestDetails = document.getElementById("request-details");
+const newAdoptionButton = document.getElementById("new-adoption");
+
+let demandeEnCours = null;
 
 
-// 1. Remplir la liste des animaux disponibles
+// Récupérer les demandes enregistrées
+function obtenirDemandes() {
+    try {
+        const demandes = JSON.parse(
+            localStorage.getItem("demandes") || "[]"
+        );
+
+        return Array.isArray(demandes) ? demandes : [];
+
+    } catch (error) {
+        return [];
+    }
+}
+
+
+// Charger les animaux disponibles
 function chargerAnimaux() {
 
-    const animauxDisponibles = animals.filter(
-        animal => animal.statut === "Disponible"
-    );
+    animalSelect.innerHTML =
+        '<option value="">Choisir un animal</option>';
 
-    animauxDisponibles.forEach(animal => {
+    animals
+        .filter(animal => animal.statut === "Disponible")
+        .forEach(animal => {
 
-        const option = document.createElement("option");
+            const option = document.createElement("option");
 
-        option.value = animal.id;
-        option.textContent = animal.nom + " - " + animal.espece;
+            option.value = animal.id;
+            option.textContent = animal.nom + " - " + animal.espece;
 
-        animalSelect.appendChild(option);
+            animalSelect.appendChild(option);
+        });
+}
 
+
+// Afficher les informations d'une demande
+function afficherDemande(demande) {
+
+    form.hidden = true;
+    summary.hidden = true;
+    confirmation.hidden = false;
+
+    confirmationMessage.textContent =
+        "Votre demande a bien été enregistrée. Voici son suivi :";
+
+    requestDetails.innerHTML = "";
+
+    const informations = [
+        ["Référence", demande.reference],
+        ["Nom", demande.nom],
+        ["E-mail", demande.email],
+        ["Animal choisi", demande.animal],
+        ["Date de la demande", demande.date],
+        ["État de la demande", demande.statut]
+    ];
+
+    informations.forEach(([titre, valeur]) => {
+
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = titre + " : ";
+
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(valeur || ""));
+
+        requestDetails.appendChild(p);
     });
+}
+
+
+// Remplir la liste des animaux
+chargerAnimaux();
+
+
+// Au chargement : retrouver la dernière demande
+const demandesExistantes = obtenirDemandes();
+
+if (demandesExistantes.length > 0) {
+
+    const derniereDemande =
+        demandesExistantes[demandesExistantes.length - 1];
+
+    afficherDemande(derniereDemande);
 
 }
 
 
-// Charger les animaux au démarrage
-chargerAnimaux();
-
-
-// 2. Vérifier et afficher le résumé
+// Vérifier le formulaire et afficher le résumé
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    // Vérification HTML des champs obligatoires
     if (!form.checkValidity()) {
         form.reportValidity();
         return;
     }
 
-    const telephone = document.getElementById("phone").value.trim();
+    const telephone =
+        document.getElementById("phone").value.trim();
 
     if (!/^[0-9]{8}$/.test(telephone)) {
-        alert("Le numéro de téléphone doit contenir 8 chiffres.");
+        alert("Le téléphone doit contenir exactement 8 chiffres.");
         return;
     }
 
@@ -64,54 +130,64 @@ form.addEventListener("submit", function(event) {
     );
 
     if (!animalChoisi || animalChoisi.statut !== "Disponible") {
-        alert("Cet animal n'est plus disponible. Veuillez en choisir un autre.");
+        alert("Veuillez choisir un animal disponible.");
         return;
     }
 
-    // Récupération des informations
-    const demande = {
+    demandeEnCours = {
+
         nom: document.getElementById("fullname").value.trim(),
+
         email: document.getElementById("email").value.trim(),
+
         telephone: telephone,
+
         logement: document.getElementById("housing").value,
+
         jardin: document.getElementById("garden").value,
-        autresAnimaux: document.getElementById("other-animals").value,
-        experience: document.getElementById("experience").value,
-        motivation: document.getElementById("motivation").value.trim(),
+
+        autresAnimaux:
+            document.getElementById("other-animals").value,
+
+        experience:
+            document.getElementById("experience").value,
+
+        motivation:
+            document.getElementById("motivation").value.trim(),
+
         animal: animalChoisi.nom,
+
         animalId: animalChoisi.id
+
     };
 
     // Afficher le résumé
     summaryContent.replaceChildren();
 
     const informations = [
-        ["Nom complet", demande.nom],
-        ["E-mail", demande.email],
-        ["Téléphone", demande.telephone],
-        ["Logement", demande.logement],
-        ["Jardin", demande.jardin],
-        ["Autres animaux", demande.autresAnimaux],
-        ["Expérience", demande.experience],
-        ["Animal choisi", demande.animal],
-        ["Motivation", demande.motivation]
+        ["Nom", demandeEnCours.nom],
+        ["E-mail", demandeEnCours.email],
+        ["Téléphone", demandeEnCours.telephone],
+        ["Logement", demandeEnCours.logement],
+        ["Jardin", demandeEnCours.jardin],
+        ["Autres animaux", demandeEnCours.autresAnimaux],
+        ["Expérience", demandeEnCours.experience],
+        ["Animal", demandeEnCours.animal],
+        ["Motivation", demandeEnCours.motivation]
     ];
 
     informations.forEach(([titre, valeur]) => {
 
-        const paragraphe = document.createElement("p");
+        const p = document.createElement("p");
         const strong = document.createElement("strong");
 
         strong.textContent = titre + " : ";
-        paragraphe.appendChild(strong);
-        paragraphe.appendChild(document.createTextNode(valeur));
 
-        summaryContent.appendChild(paragraphe);
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(valeur));
 
+        summaryContent.appendChild(p);
     });
-
-    // Mémoriser temporairement les informations
-    window.demandeEnCours = demande;
 
     form.hidden = true;
     summary.hidden = false;
@@ -119,7 +195,7 @@ form.addEventListener("submit", function(event) {
 });
 
 
-// 3. Modifier les informations
+// Modifier la demande avant confirmation
 editButton.addEventListener("click", function() {
 
     summary.hidden = true;
@@ -128,58 +204,61 @@ editButton.addEventListener("click", function() {
 });
 
 
-// 4. Confirmer et enregistrer la demande
+// Confirmer et enregistrer la demande
 confirmButton.addEventListener("click", function() {
 
-    const demande = window.demandeEnCours;
-
-    if (!demande) {
-        alert("Veuillez remplir le formulaire.");
+    if (!demandeEnCours) {
+        alert("Aucune demande à confirmer.");
         return;
     }
 
-    // Vérifier à nouveau la disponibilité
     const animalChoisi = animals.find(
-        animal => String(animal.id) === String(demande.animalId)
+        animal => String(animal.id) ===
+                  String(demandeEnCours.animalId)
     );
 
     if (!animalChoisi || animalChoisi.statut !== "Disponible") {
         alert("Cet animal n'est plus disponible.");
-        summary.hidden = true;
-        form.hidden = false;
         return;
     }
 
-    // Récupérer les demandes déjà enregistrées
-    let demandes = JSON.parse(
-        localStorage.getItem("demandes") || "[]"
-    );
+    const demandes = obtenirDemandes();
 
-    // Créer une référence
-    const reference = "PC-" + Date.now();
-
-    // Ajouter la demande
     const nouvelleDemande = {
-        ...demande,
-        reference: reference,
+
+        ...demandeEnCours,
+
+        reference: "PC-" + Date.now(),
+
         date: new Date().toLocaleDateString("fr-FR"),
-        statut: "En attente"
+
+        statut: "En cours d'étude"
+
     };
 
     demandes.push(nouvelleDemande);
 
-    // Enregistrer dans LocalStorage
     localStorage.setItem("demandes", JSON.stringify(demandes));
 
-    // Afficher la confirmation
+    demandeEnCours = null;
+
+    // Afficher la demande enregistrée
+    afficherDemande(nouvelleDemande);
+
+});
+
+
+// Créer une nouvelle demande
+newAdoptionButton.addEventListener("click", function() {
+
+    form.reset();
+
+    demandeEnCours = null;
+
+    confirmation.hidden = true;
     summary.hidden = true;
-    confirmation.hidden = false;
+    form.hidden = false;
 
-    confirmationMessage.textContent =
-        "Votre demande pour " + demande.animal +
-        " a été enregistrée. Votre référence est : " +
-        reference + ". Votre demande est en attente de traitement.";
-
-    window.demandeEnCours = null;
+    chargerAnimaux();
 
 });
