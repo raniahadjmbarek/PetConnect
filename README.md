@@ -3,6 +3,7 @@
 **Plateforme web d'adoption d'animaux** : parcourir des animaux, les rechercher selon plusieurs critères, enregistrer ses favoris et préparer une demande d'adoption simulée.
 
 Projet universitaire (**Sujet 03**, Polytechnique Sousse, année universitaire 2026–2027) réalisé en **HTML5, CSS3 et JavaScript**, sans backend. **Toutes les données sont fictives.**
+travail par binome : rania hadjmbarek et rahma mabrouk
 
 ---
 
